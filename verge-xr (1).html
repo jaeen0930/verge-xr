@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>VERGE — Dream XR Experience</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.5.0/aframe.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; font-family: 'Georgia', serif; }
+    #ui-overlay {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 32px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent);
+      pointer-events: none;
+    }
+    #logo { font-style: italic; font-size: 20px; color: rgba(255,255,255,0.85); letter-spacing: 3px; }
+    #exit-btn {
+      pointer-events: all;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7); padding: 8px 20px; border-radius: 20px;
+      font-size: 12px; cursor: pointer; letter-spacing: 2px; font-family: monospace;
+    }
+    #bottom-ui {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+      padding: 0 32px 32px;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      pointer-events: none;
+    }
+    #dream-title { font-style: italic; font-size: 22px; color: rgba(255,255,255,0.9); letter-spacing: 1px; margin-bottom: 8px; }
+    #dream-meta { font-family: monospace; font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 2.5px; margin-bottom: 12px; }
+    #subtitle-box {
+      display: inline-block;
+      background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px; padding: 10px 20px; margin-bottom: 14px;
+    }
+    #subtitle-text { font-style: italic; font-size: 15px; color: rgba(255,255,255,0.85); transition: opacity 0.5s; }
+    #progress-bar { width: 100%; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+    #progress-fill { height: 100%; width: 0%; background: linear-gradient(to right, #b8a9f5, #4ecdc4); transition: width 0.5s linear; }
+    #vr-hint { position: fixed; bottom: 24px; right: 32px; z-index: 999; font-family: monospace; font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 2px; pointer-events: none; }
+  </style>
+</head>
+<body>
+<div id="ui-overlay">
+  <div id="logo">On The Verge</div>
+  <button id="exit-btn">← EXIT DREAM</button>
+</div>
+<div id="bottom-ui">
+  <div id="dream-title">The Man Who Wasn't There</div>
+  <div id="dream-meta">APR 24, 2025 · CINEMATIC DARK</div>
+  <div id="subtitle-box"><div id="subtitle-text">He kept appearing in every room.</div></div>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+</div>
+<div id="vr-hint">ENTER VR →</div>
+
+<a-scene background="color: #010008" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true">
+  <a-assets>
+    <video id="dream-video" src="dream.mp4" autoplay loop muted playsinline crossorigin="anonymous"></video>
+  </a-assets>
+
+  <a-plane position="0 -1.8 0" rotation="-90 0 0" width="40" height="40" color="#05020f"></a-plane>
+
+  <!-- Glow halo -->
+  <a-cylinder position="0 0.5 -4" radius="5.15" height="3.3" theta-start="258" theta-length="44" open-ended="true" side="back" color="#000" emissive="#4020a0" emissive-intensity="0.12" opacity="0.5" transparent="true"></a-cylinder>
+
+  <!-- Frame -->
+  <a-cylinder position="0 0.5 -4" radius="5.05" height="3.12" theta-start="259.5" theta-length="41" open-ended="true" side="back" color="#0d0820" emissive="#8060d0" emissive-intensity="0.2" roughness="0.1" metalness="0.5"></a-cylinder>
+
+  <!-- VIDEO on curved screen -->
+  <a-cylinder position="0 0.5 -4" radius="4.98" height="3.0" theta-start="261" theta-length="38" open-ended="true" side="back" src="#dream-video" roughness="0" metalness="0"></a-cylinder>
+
+  <!-- Edge glows -->
+  <a-cylinder position="0 2.02 -4" radius="5.05" height="0.025" theta-start="259" theta-length="42" open-ended="true" side="double" color="#c0a0ff" emissive="#c0a0ff" emissive-intensity="2" opacity="0.8" transparent="true"></a-cylinder>
+  <a-cylinder position="0 -1.02 -4" radius="5.05" height="0.025" theta-start="259" theta-length="42" open-ended="true" side="double" color="#c0a0ff" emissive="#c0a0ff" emissive-intensity="2" opacity="0.8" transparent="true"></a-cylinder>
+
+  <!-- Platform -->
+  <a-cylinder position="0 -1.75 0" radius="2.2" height="0.1" theta-start="258" theta-length="44" open-ended="true" side="double" color="#12082a" emissive="#5030a0" emissive-intensity="0.1" roughness="0.4" metalness="0.6"></a-cylinder>
+  <a-cylinder position="0 -1.69 0" radius="2.22" height="0.01" theta-start="259" theta-length="42" open-ended="true" side="double" color="#8060ff" emissive="#8060ff" emissive-intensity="1.5" opacity="0.6" transparent="true"></a-cylinder>
+
+  <!-- Dream orbs -->
+  <a-sphere position="-3.8 0.2 -5.5" radius="0.07" color="#ff7f6e" emissive="#ff7f6e" emissive-intensity="2" animation="property:position; to:-3.8 0.5 -5.5; dur:2200; dir:alternate; loop:true; easing:easeInOutSine"></a-sphere>
+  <a-sphere position="4.0 0.8 -6" radius="0.055" color="#4ecdc4" emissive="#4ecdc4" emissive-intensity="2" animation="property:position; to:4.0 1.1 -6; dur:2800; dir:alternate; loop:true; easing:easeInOutSine"></a-sphere>
+  <a-sphere position="-1.5 2.2 -5.8" radius="0.045" color="#b8a9f5" emissive="#b8a9f5" emissive-intensity="2" animation="property:position; to:-1.3 2.5 -5.8; dur:3200; dir:alternate; loop:true; easing:easeInOutSine"></a-sphere>
+  <a-sphere position="2.5 -0.8 -5" radius="0.05" color="#ffb347" emissive="#ffb347" emissive-intensity="2" animation="property:position; to:2.5 -0.5 -5; dur:1900; dir:alternate; loop:true; easing:easeInOutSine"></a-sphere>
+
+  <!-- Lights -->
+  <a-light type="ambient" color="#0a0520" intensity="0.5"></a-light>
+  <a-light type="point" position="0 0.5 -2.5" color="#7050c0" intensity="1.2" distance="7" decay="2"></a-light>
+  <a-light type="point" position="-4 0 -1" color="#2030a0" intensity="0.3" distance="6" decay="2"></a-light>
+  <a-light type="point" position="4 0 -1" color="#301040" intensity="0.25" distance="6" decay="2"></a-light>
+
+  <a-camera position="0 0 1.2" look-controls="pointerLockEnabled: false; touchEnabled: true" wasd-controls="enabled: false" fov="80">
+    <a-cursor color="#b8a9f5" opacity="0.4"></a-cursor>
+  </a-camera>
+</a-scene>
+
+<script>
+  const subtitles = [
+    "He kept appearing in every room.",
+    "I couldn't tell if I was running toward him — or away.",
+    "The lights stayed on. But no one was home.",
+    "I woke up before I could say yes.",
+    "It felt more real than waking."
+  ];
+  let idx = 0;
+  const subEl = document.getElementById('subtitle-text');
+  function nextSub() {
+    subEl.style.opacity = '0';
+    setTimeout(() => { idx=(idx+1)%subtitles.length; subEl.textContent=subtitles[idx]; subEl.style.opacity='1'; }, 500);
+  }
+  setInterval(nextSub, 4500);
+
+  const video = document.getElementById('dream-video');
+  const fill = document.getElementById('progress-fill');
+  video.addEventListener('timeupdate', () => {
+    if (video.duration) fill.style.width = (video.currentTime/video.duration*100)+'%';
+  });
+
+  const scene = document.querySelector('a-scene');
+  scene.addEventListener('enter-vr', () => {
+    ['ui-overlay','bottom-ui','vr-hint'].forEach(id => document.getElementById(id).style.display='none');
+    video.muted = false; video.volume = 0.8;
+  });
+  scene.addEventListener('exit-vr', () => {
+    document.getElementById('ui-overlay').style.display='flex';
+    document.getElementById('bottom-ui').style.display='block';
+    document.getElementById('vr-hint').style.display='block';
+    video.muted = true;
+  });
+  document.addEventListener('click', () => { if(video.paused) video.play(); }, {once:true});
+</script>
+</body>
+</html>
